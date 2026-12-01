@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Plazas según tipo y tamaño</title>
+
+<!-- =================================================
+     1. ESTILOS GENERALES DE LA PÁGINA (CSS)
+
+     Define la apariencia visual de la página:
+     tipografía, colores, márgenes, dimensiones
+     y distribución de los elementos.
+================================================== -->
+
+<style>
+
+    /* Configuración general del documento */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 10px 20px;
+        background: #ffffff;
+        color: #333333;
+    }
+
+    /* CONTENEDOR PRINCIPAL
+       Centra el contenido y limita su anchura máxima
+       a 1100 px, igual que en los mapas anteriores. */
+    .contenedor {
+         width: 100%;
+         max-width: 1100px;
+         margin: 0 auto;
+         box-sizing: border-box;
+    }
+
+    /* Título principal */
+    h1 {
+        font-size: 25px;
+        margin-bottom: 10px;
+    }
+
+    /* CABECERA
+       Organiza el título y el logotipo.
+       El bloque de texto queda a la izquierda y el logo a la derecha. */
+    .cabecera {
+        margin-top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 10px;
+    }
+
+    /* Ajustes del título dentro de la cabecera */
+    .cabecera h1 {
+        margin: 0 0 10px 0;
+    }
+
+    /* Subtítulo o fecha de referencia de los datos */
+    .cabecera h4 {
+        margin: 0;
+        font-weight: normal;
+        color: #666666;
+    }
+
+    /* Dimensiones máximas del logotipo */
+    .cabecera img {
+        max-width: 147px;
+        max-height: 87px;
+        object-fit: contain;
+    }
+
+    /* TEXTO DESCRIPTIVO
+       Breve explicación del contenido del gráfico.
+       Se puede modificar o eliminar si no es necesario. */
+    .descripcion {
+        color: #666666;
+        margin-bottom: 18px;
+    }
+
+    /* CONTENEDOR DEL GRÁFICO
+       Impide que el gráfico sobrepase la anchura
+       establecida para el contenido de la página. */
+    .mapa {
+         width: 100%;
+         max-width: 1100px;
+         overflow: hidden;
+         box-sizing: border-box;
+     }
+
+    /* Ajustes del gráfico insertado mediante iframe.
+       Ocupa únicamente el ancho disponible dentro
+       del contenedor y no debe desbordarlo. */
+    .mapa iframe {
+        display: block;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100%;
+        border: none;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- =================================================
+     2. CONTENEDOR PRINCIPAL
+
+     Agrupa todos los elementos visibles de la página:
+     cabecera, descripción y gráfico de Datawrapper.
+================================================== -->
+
+<div class="contenedor">
+
+    <!-- =================================================
+         3. CABECERA DE LA PÁGINA
+
+         Incluye el título general del proyecto y el
+         logotipo institucional.
+
+         El título y el subtítulo específicos del gráfico,
+         así como la fecha de referencia de los datos,
+         se mantienen en Datawrapper para que aparezcan
+         también en la imagen descargada.
+
+         El archivo del logo debe estar en la misma carpeta
+         que este index.html.
+    ================================================== -->
+
+    <div class="cabecera">
+
+        <div>
+            <h1>Envejecimiento en red. Estadísticas sobre residencias.</h1>
+            <!-- <h4>Datos de diciembre de 2025</h4> -->
+        </div>
+
+        <img src="logo.png" alt="Logo de Envejecimiento en red">
+
+    </div>
+
+    <!-- =================================================
+         4. TEXTO INFORMATIVO
+
+         Breve explicación del contenido del gráfico.
+         Se puede modificar libremente o eliminar
+         si no se necesita.
+    ================================================== 
+
+    <p class="descripcion">
+        Plazas en centros residenciales según tipo y tamaño.
+    </p> -->
+
+    <!-- =================================================
+         5. GRÁFICO INTERACTIVO DE DATAWRAPPER
+
+         El gráfico se inserta mediante un iframe.
+
+         Para sustituirlo por otro gráfico en el futuro,
+         basta con modificar la dirección URL del atributo src.
+
+         El identificador 8Zvd0/4 corresponde al gráfico
+         publicado actualmente en Datawrapper.
+    ================================================== -->
+
+    <div class="mapa">
+
+        <iframe
+            id="grafico"
+            src="https://datawrapper.dwcdn.net/8Zvd0/7/"
+
+            scrolling="no"
+            frameborder="0"
+            style="width: 0; min-width: 100% !important; border: none;"
+            height="460">
+        </iframe>
+
+    </div>
+
+</div>
+
+<!-- =================================================
+     6. FUNCIÓN JAVASCRIPT
+
+     AJUSTE AUTOMÁTICO DE LA ALTURA DEL GRÁFICO
+
+     Datawrapper envía un mensaje con la altura que
+     necesita el gráfico para visualizarse correctamente.
+
+     Este código recibe ese mensaje y actualiza la altura
+     del iframe correspondiente.
+
+     Evita espacios en blanco excesivos o que el gráfico
+     aparezca cortado verticalmente.
+================================================== -->
+
+<script>
+
+window.addEventListener("message", function(event) {
+
+    // Comprueba que el mensaje recibido contiene
+    // información sobre la altura del gráfico.
+    if (event.data && event.data["datawrapper-height"]) {
+
+        const iframes = document.querySelectorAll("iframe");
+
+        // Busca el iframe al que corresponde el mensaje
+        // y actualiza su altura automáticamente.
+        for (const chartId in event.data["datawrapper-height"]) {
+
+            for (let i = 0; i < iframes.length; i++) {
+
+                if (iframes[i].contentWindow === event.source) {
+
+                    iframes[i].style.height =
+                        event.data["datawrapper-height"][chartId] + "px";
+
+                }
+            }
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+
